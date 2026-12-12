@@ -172,7 +172,7 @@ function sample(item){
  result.replaceChildren()
  result.className=''
  item.options.forEach((option,j)=>{
- const b=button('',()=>{
+ const b=button(option,()=>{
   Array.from(list.children).forEach((other,i)=>{
    other.disabled=true
    if(item.options[i]===item.answer)other.classList.add('ok')
