@@ -2,7 +2,7 @@
 
 Study and practice site for CNIT 422.
 
-Open the site: https://nicholasfig0035.dev/
+Open the site: https://nicholasfig0035.dev/\nOpen Notes directly: https://nicholasfig0035.dev/#notes
 
 ## Sections
 
@@ -16,7 +16,7 @@ Use the site as a supplement to course slides, lectures, activities, readings, a
 
 ## Local copy
 
-Download the repository and open `index.html`. Keep `questions.js`, `study.js`, `keywords.js`, `theory.js`, and `guide.js` in the same folder. No build tools or dependencies are needed. Progress is saved in the current browser.
+Download the repository and open `index.html`. Keep `questions.js`, `study.js`, `keywords.js`, `theory.js`, and `notes.js` in the same folder. No build tools or dependencies are needed. Progress is saved in the current browser.
 
 ## Main files
 
@@ -24,4 +24,4 @@ Download the repository and open `index.html`. Keep `questions.js`, `study.js`, 
 - `study.js`: quiz behavior and saved progress.
 - `keywords.js`: glossary and keyword practice.
 - `theory.js`: theory questions and definitions/examples.
-- `guide.js`: course notes and bullet-list rendering.
+- `notes.js`: course notes and bullet-list rendering.
