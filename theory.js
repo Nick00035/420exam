@@ -46,16 +46,48 @@ const theoryDefinitions=[
  {name:'Subcultural theory',group:'Group and cybercrime theories',idea:'A subcultural perspective examines how a group’s shared norms, values, rituals and language shape members’ meanings and behavior.',example:'A hacking community may value technical skill and sharing knowledge. Those values can support learning; they do not by themselves prove that a member commits crime.',source:'Session 2 · Slides 3–4 · Chapter 13'},
  {name:'Digital drift theory',group:'Group and cybercrime theories',idea:'Goldsmith and Brewer adapt drift theory to cyberspace: online affinity for appealing content and affiliation with online communities can expose people to justifications and allow movement between conformity and deviance.',example:'A young person encounters piracy content they find attractive, joins a peer forum that normalizes it, and shifts between ordinary activity and rule-breaking.',source:'Chapter 13 · Digital Drift'}
 ]
+
+const wallCategoryNotes=[
+ {name:'Cyber-trespass',idea:'Crosses a boundary in a computer system where ownership has been established. The course example is entering a protected system without permission.',source:'Session 2 · Slide 11'},
+ {name:'Cyber-deception, theft, and fraud',idea:'Involves criminal acquisition through online deception, including theft or fraud carried out with digital systems.',source:'Session 2 · Slide 11'},
+ {name:'Cyber-pornography and obscenity',idea:'Covers sexually explicit materials within Wall’s typology.',source:'Session 2 · Slide 11'},
+ {name:'Cyber-violence',idea:'Covers the online distribution of injurious, hurtful, or dangerous material. The lecture includes using the Internet to bully or harass others.',source:'Session 2 · Slide 11'}
+]
+const oceanTraitNotes=[
+ {name:'Openness to Experience',idea:'Describes openness to ideas and experiences. The lecture associates this dimension with nonconforming tendencies.',source:'Session 3 · Slides 10–11'},
+ {name:'Conscientiousness',idea:'Describes a careful, responsible, and organized disposition. The lecture associates this dimension with ethical behavior.',source:'Session 3 · Slide 11'},
+ {name:'Extraversion',idea:'Describes tendencies related to social interaction and engagement with others.',source:'Session 3 · Slides 10–11'},
+ {name:'Agreeableness',idea:'Describes a cooperative and considerate interpersonal disposition.',source:'Session 3 · Slide 11'},
+ {name:'Neuroticism',idea:'Describes emotional reactions and tendencies such as anxiety.',source:'Session 3 · Slides 10–11'}
+]
+function renderInfoCards(data,targetId){
+ const holder=document.getElementById(targetId);holder.replaceChildren()
+ for(const item of data){
+  const card=document.createElement('article');card.className='card theoryDefinition'
+  const title=document.createElement('h3');title.textContent=item.name
+  const idea=document.createElement('p');idea.textContent=item.idea
+  const source=document.createElement('small');source.className='muted';source.textContent=item.source
+  card.append(title,idea,source);holder.append(card)
+ }
+}
+
 const theoryStoreKey='cnit422.theory.1'
 let theoryState={answers:{},order:theoryQuestions.map(q=>q.id),at:0,group:'All theories'}
 try{Object.assign(theoryState,JSON.parse(localStorage.getItem(theoryStoreKey)||'{}'))}catch{}
 const byTheoryId=id=>theoryQuestions.find(q=>q.id===id)
 const theoryGroups=['All theories',...new Set(theoryQuestions.map(q=>q.theory))]
 const tq=document.getElementById('theoryQuestionPanel'), td=document.getElementById('theoryDefinitionPanel')
+const wallPanel=document.getElementById('theoryWallPanel'), oceanPanel=document.getElementById('theoryOceanPanel')
 const tqLink=document.getElementById('theoryQuestionsTab'), tdLink=document.getElementById('theoryDefinitionsTab')
+const wallLink=document.getElementById('theoryWallTab'), oceanLink=document.getElementById('theoryOceanTab')
 function saveTheory(){try{localStorage.setItem(theoryStoreKey,JSON.stringify(theoryState))}catch{}}
 function theorySet(){return theoryState.order.map(byTheoryId).filter(q=>q&& (theoryState.group==='All theories'||q.theory===theoryState.group))}
-function switchTheoryPanel(panel){const defs=panel==='definitions';tq.hidden=defs;td.hidden=!defs;tqLink.setAttribute('aria-current',defs?'false':'page');tdLink.setAttribute('aria-current',defs?'page':'false')}
+function switchTheoryPanel(panel){
+ const panels={questions:tq,definitions:td,walls:wallPanel,ocean:oceanPanel}
+ const links={questions:tqLink,definitions:tdLink,walls:wallLink,ocean:oceanLink}
+ for(const [name,element] of Object.entries(panels))element.hidden=name!==panel
+ for(const [name,element] of Object.entries(links))element.setAttribute('aria-current',name===panel?'page':'false')
+}
 function renderTheoryQuestion(){
  const list=theorySet();if(!list.length)return
  theoryState.at=Math.max(0,Math.min(theoryState.at,list.length-1))
@@ -92,7 +124,12 @@ function renderTheoryDefinitions(){
  if(!matches.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='No matches. Try another search.';holder.append(empty)}
 }
 document.getElementById('theorySearch').oninput=renderTheoryDefinitions
-tqLink.onclick=()=>switchTheoryPanel('questions');tdLink.onclick=()=>switchTheoryPanel('definitions')
+tqLink.onclick=()=>switchTheoryPanel('questions')
+tdLink.onclick=()=>switchTheoryPanel('definitions')
+wallLink.onclick=()=>switchTheoryPanel('walls')
+oceanLink.onclick=()=>switchTheoryPanel('ocean')
+renderInfoCards(wallCategoryNotes,'theoryWallDefinitions')
+renderInfoCards(oceanTraitNotes,'theoryOceanDefinitions')
 function showTheorySection(){const active=location.hash==='#theories';const theoryArea=document.getElementById('theoryArea');if(!theoryArea)return
  if(!active){theoryArea.hidden=true;document.getElementById('theoryLink').setAttribute('aria-current','false');return}
  document.getElementById('practiceArea').hidden=true;document.getElementById('glossary').hidden=true;document.getElementById('keywordTraining').hidden=true;theoryArea.hidden=false;document.getElementById('summary').style.display='none'
