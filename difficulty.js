@@ -273,6 +273,14 @@ const tierSets=[
 4|An employee deliberately deletes company files to disrupt work. Which type fits?|That is intentional sabotage.
 1|Insider risk can be accidental, negligent, or deliberate.|Intent and circumstances distinguish the types.
 `,7]
+
+["Easy","Child safety roles","Chapter 8 · November 10–12",`Browser|Trawler|Secure collector|Groomer|Producer`,`
+1|Someone encounters material unexpectedly and keeps it. Which role is this?|A browser comes across material without actively searching for it.
+2|Someone searches openly available websites for material. Which role is this?|A trawler actively searches.
+3|Someone joins a closed group mainly to gain access. Which role is this?|A secure collector seeks access to a restricted group.
+4|Someone develops contact with a child for exploitation. Which role is this?|That is a groomer.
+5|Someone records abusive material. Which role is this?|That is a producer.
+`,6]
 ];
 
 // Hard mode uses multi-step cases and close conceptual distinctions.
@@ -542,6 +550,28 @@ const hardSets=[
 3|A worker sells files using valid access credentials. What is this?|That is intentional misuse for profit.
 4|An administrator deliberately deletes backups to interrupt operations. What is this?|That is intentional sabotage.
 5|A breach happens, but investigators have no evidence about decisions or intent.|The outcome alone cannot distinguish accident, negligence, or sabotage.
+`,7]
+
+["Hard","Theory comparison and evidence","Chapter 13 · Theories of cybercrime",`Neutralization|Moral disengagement|Digital drift|Space transition theory|Empirical validity`,`
+1|An offender says no one was hurt, minimizing the consequences of an act. Which concept fits most directly?|That is a neutralization, specifically denial of injury.
+2|A person reframes harmful conduct to avoid self-condemnation, such as using a euphemism. Which framework fits?|That is moral disengagement.
+3|A youth is drawn to online content and then joins groups that normalize offending. Which theory adaptation fits?|Digital drift distinguishes affinity from affiliation.
+4|A theory proposes anonymity and identity flexibility may change conduct online, but evidence is limited. Which theory is this?|That describes space transition theory.
+5|A theory’s predictions receive weak support across studies. Which evaluation criterion is most directly questioned?|That is empirical validity.
+`,1],
+["Hard","Child safety detection and design","Chapter 8 · November 12",`Known-material hash matching|Classifier for new material|Protective defaults|False positive|COPINE level memorization`,`
+1|A platform compares a file against fingerprints for previously identified abusive material. What method is used?|That is hash matching for known material.
+2|A model flags a new image or grooming pattern based on learned features. What method is this?|That is classifier-based detection.
+3|A service limits unsolicited messages to teen accounts before the user changes settings. What design measure is this?|A protective default is a safer-by-design measure.
+4|A benign message is flagged as grooming and sent for review. What risk has occurred?|That is a false positive.
+5|Which exam preparation detail is not required by the course guide?|It says to know COPINE’s purpose, not memorize every scale level.
+`,6],
+["Hard","Cyberwarfare and cyberterrorism","Chapter 10 · Cyberterrorism and Conflict",`Military strategic objective|Social or political ideology and widespread fear|Activist cause|Financial gain|Not enough context`,`
+1|A state unit steals military plans without trying to frighten the wider public. Which aim is most evident?|That is strategic cyberwarfare through espionage.
+2|A digital attack is driven by ideology and seeks to create widespread fear among civilians. Which test does it meet?|It meets both parts of the course’s cyberterrorism test.
+3|A group defaces a government website to protest a policy. Which motive is most evident?|That is hacktivism, absent evidence of the terrorism test.
+4|A criminal locks business files and demands payment for personal profit. Which motive is most evident?|That is financially motivated cybercrime.
+5|A disruptive attack is known, but its sponsor, ideology, and intended effect are unclear.|Those facts are insufficient to classify it as cyberterrorism.
 `,7]
 ];
 for(const [difficulty,title,source,pool,rows,topic] of tierSets)set(title,source,pool,rows,difficulty,topic);
