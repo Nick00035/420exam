@@ -2,7 +2,7 @@ CNIT 422 - CYBER CRIMINOLOGY
 
 Study and practice site for CNIT 422.
 Website: https://nicholasfig0035.dev/
-Notes: https://nicholasfig0035.dev/#notes
+
 
 SECTIONS
 - Practice quiz: 200 original questions across eight course topics, with explanations and source references.
