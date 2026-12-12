@@ -14,10 +14,10 @@ SECTIONS
 Use the site as a supplement to course slides, lectures, activities, readings, and guest lectures.
 
 LOCAL COPY
-Download the repository and open index.html. Keep questions.js, difficulty.js, study.js, keywords.js, theory.js, and notes.js in the same folder. No build tools or dependencies are needed. Progress is saved in the current browser.
+Download the repository and open index.html. Keep questions.js, study.js, keywords.js, theory.js, and notes.js in the same folder. No build tools or dependencies are needed. Progress is saved in the current browser.
 
 MAIN FILES
-questions.js and difficulty.js - 600-question practice bank and difficulty-specific sets.
+questions.js - All 600 practice questions across Easy, Medium, and Hard modes.
 study.js - Quiz behavior and saved progress.
 keywords.js - Glossary and keyword practice.
 theory.js - Theory questions and definitions/examples.
