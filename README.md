@@ -12,6 +12,10 @@ The exam practice bank has 200 original questions across eight course topics: 16
 - Use A–E or 1–5 for multiple-choice answers, T/F for true-or-false items, and the arrow keys to navigate.
 - Retry missed questions or reset a topic. Progress is saved in the current browser on this device.
 
+### Study Guide
+
+The Study Guide organizes course content into topic sections with key ideas, terms, definitions, sources and study prompts. Search across topics and expand each section. Use it as a supplement to course slides, lectures, activities, readings and guest lectures.
+
 ### Keywords
 
 Search and filter the course glossary, then practice five rotating questions for an individual keyword.
@@ -26,7 +30,7 @@ Review 28 theory questions grouped by theory. The Definitions & Examples view su
 
 ## Local copy
 
-Download the repository and open `index.html`. Keep these JavaScript files in the same folder: `questions.js`, `study.js`, `keywords.js`, and `theory.js`. No build tools or dependencies are needed. Local progress is separate from the hosted site.
+Download the repository and open `index.html`. Keep these JavaScript files in the same folder: `questions.js`, `study.js`, `keywords.js`, `theory.js`, and `guide.js`. No build tools or dependencies are needed. Local progress is separate from the hosted site.
 
 ## Files
 
@@ -34,3 +38,4 @@ Download the repository and open `index.html`. Keep these JavaScript files in th
 - `study.js` manages the main practice quiz and its saved progress.
 - `keywords.js` contains the searchable glossary and keyword drills.
 - `theory.js` contains the separate theory question bank and definitions/examples.
+- `guide.js` builds the topic-based study guide from course content and the existing glossary.
