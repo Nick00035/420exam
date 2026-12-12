@@ -8,7 +8,7 @@ SECTIONS
 - Practice quiz: 600 original questions across eight course topics: 200 each for Easy, Medium, and Hard, with explanations and source references.
 - Keywords: searchable glossary with topic filters and five rotating practice questions per term.
 - Keyword Practice: practice terms by topic or mix all terms; scores are separate from the exam quiz.
-- Theories: 28 theory questions and a Definitions & Examples view covering 15 theories and related concepts.
+- Theories: 28 theory questions, Definitions & Examples, Wall’s four-category typology, and OCEAN personality traits.
 - Notes: one continuous bullet list, ordered by course foundations and textbook chapter, highlighting key concepts and distinctions that are easy to confuse.
 
 Use the site as a supplement to course slides, lectures, activities, readings, and guest lectures.
