@@ -58,7 +58,7 @@ function retry(){
 el('retry').onclick=retry
 el('reset').onclick=()=>{
  el('resetTitle').textContent='Reset '+(s.topic<0?'all topics':topics[s.topic])+'?'
- el('notice').textContent='This clears your answers for '+(s.topic<0?'all '+queue().length+' '+s.difficulty+' questions.':'this topic in '+s.difficulty+' mode only. Other topics and modes keep their scores.')
+ el('notice').textContent='This clears your answers for '+(s.topic<0?'all '+ids.filter(relevant).length+' '+s.difficulty+' questions.':'this topic in '+s.difficulty+' mode only. Other topics and modes keep their scores.')
  el('confirm').returnValue='';el('confirm').showModal()
 }
 el('confirm').onclose=()=>{
