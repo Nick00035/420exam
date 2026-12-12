@@ -1,9 +1,12 @@
 const el=id=>document.getElementById(id)
-const key='cnit422.practice.1', ids=bank.map(q=>q.id)
-let s={answers:{},topic:-1,order:ids.slice(),shuffled:false,at:0,missed:null,prior:null,done:false}
-try{Object.assign(s,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
+const key='cnit422.practice.2', ids=bank.map(q=>q.id)
+let s={answers:{},topic:-1,difficulty:'Medium',order:ids.slice(),shuffled:false,at:0,missed:null,prior:null,done:false}
+try{Object.assign(s,JSON.parse(localStorage.getItem(key)||localStorage.getItem('cnit422.practice.1')||'{}'))}catch{}
+if(!['Easy','Medium','Hard'].includes(s.difficulty))s.difficulty='Medium'
+s.order=[...new Set((Array.isArray(s.order)?s.order:[]).filter(i=>Number.isInteger(i)&&bank[i]))]
+s.order.push(...ids.filter(i=>!s.order.includes(i)))
 let page=Math.floor(s.at/25)
-const relevant=i=>s.topic<0||bank[i].topic===s.topic
+const relevant=i=>bank[i].difficulty===s.difficulty&&(s.topic<0||bank[i].topic===s.topic)
 const queue=()=>s.order.filter(i=>relevant(i)&&(!s.missed||s.missed.includes(i)))
 const answered=i=>s.answers[i]!=null
 const right=i=>bank[i].answer===s.answers[i]
@@ -30,6 +33,12 @@ function endRetry(){
  s.missed=null;s.prior=null
 }
 function choose(t){endRetry();s.topic=t;go(Math.max(0,queue().findIndex(i=>!answered(i))),false)}
+function chooseDifficulty(d){
+ endRetry();s.difficulty=d
+ document.querySelectorAll('.difficultyModes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.difficulty===d)))
+ const list=queue();go(Math.max(0,list.findIndex(i=>!answered(i))),false)
+}
+document.querySelectorAll('.difficultyModes button').forEach(b=>b.onclick=()=>chooseDifficulty(b.dataset.difficulty))
 el('filter').onchange=e=>{choose(+e.target.value);e.target.blur()}
 el('shuffle').onclick=()=>{
  const id=queue()[s.at]
@@ -49,7 +58,7 @@ function retry(){
 el('retry').onclick=retry
 el('reset').onclick=()=>{
  el('resetTitle').textContent='Reset '+(s.topic<0?'all topics':topics[s.topic])+'?'
- el('notice').textContent='This clears your answers for '+(s.topic<0?'all 200 questions.':'this topic only. Other topics will keep their scores.')
+ el('notice').textContent='This clears your answers for '+(s.topic<0?'all '+queue().length+' '+s.difficulty+' questions.':'this topic in '+s.difficulty+' mode only. Other topics and modes keep their scores.')
  el('confirm').returnValue='';el('confirm').showModal()
 }
 el('confirm').onclose=()=>{
@@ -80,7 +89,7 @@ function render(){
  el('filter').value=s.topic;el('retry').disabled=!s.missed&&!miss
  el('retry').querySelector('span').textContent=s.missed?'Exit retry':'Retry missed'+(miss?' ('+miss+')':'')
  el('shuffle').classList.toggle('active',s.shuffled);el('shuffle').setAttribute('aria-pressed',s.shuffled)
- el('position').textContent=(s.missed?'Retry · ':'')+(s.done?'Session complete':'Question '+(s.at+1)+' of '+list.length)
+ el('position').textContent=(s.missed?'Retry · ':'')+(s.done?'Session complete':'Question '+(s.at+1)+' of '+list.length)+' · '+s.difficulty
  el('progress').style.width=100*n/list.length+'%'
  el('type').textContent=s.done?'Results':item.options.length===2?'True / False':'Multiple choice'
  el('label').textContent=s.done?'Review':topics[item.topic]
@@ -104,9 +113,9 @@ function render(){
  if(el('next').disabled)el('next').textContent='Results →'
  const t=el('topicList');t.replaceChildren()
  topics.forEach((name,i)=>{
- const group=ids.filter(id=>bank[id].topic===i)
+ const group=ids.filter(id=>bank[id].difficulty===s.difficulty&&bank[id].topic===i)
  const b=button(name,()=>{choose(i);if(innerWidth<=760)el('quiz').scrollIntoView()},i===s.topic||s.topic===-1&&item.topic===i?'chosen':'')
- b.innerHTML+='<span>'+count(group)+' / 25</span>';t.append(b)
+ b.innerHTML+='<span>'+count(group)+' / '+group.length+'</span>';t.append(b)
  })
  map();save()
 }
