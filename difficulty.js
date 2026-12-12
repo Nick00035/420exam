@@ -199,7 +199,7 @@ const tierSets=[
 2|A harmful post remains available and can resurface later. What feature is this?|Digital persistence can extend harm.
 3|The perpetrator’s identity is concealed. What feature is this?|That is anonymity.
 4|People experience harm but do not report it. What data issue results?|That is underreporting.
-5|Cyberbullying usually involves an interpersonal relationship and is commonly cyber-enabled.|The technology facilitates an interpersonal harm.
+1|Cyberbullying usually involves an interpersonal relationship and is commonly cyber-enabled.|The technology facilitates an interpersonal harm.
 `,5],
 ["Easy","Cyberstalking and digital self-harm","November 3 · Course definitions",`Threats or fear for safety|One rude comment|Anonymous self-posting|Repeated denigration|A website’s popularity`,`
 1|Which fact most strongly points toward cyberstalking?|Threats or fear for personal safety are key clues.
@@ -242,7 +242,7 @@ const tierSets=[
 2|Giving users meaningful safety controls supports which principle?|That is user empowerment and autonomy.
 3|Explaining safety decisions and making outcomes scrutinizable supports what?|That is transparency and accountability.
 4|Which option is not one of the three Safety by Design principles?|Punishment alone is not one of the listed principles.
-5|Safety by Design assigns responsibility to providers as well as users.|The framework includes all three principles.
+1|Safety by Design assigns responsibility to providers as well as users.|The framework includes all three principles.
 `,6],
 
 ["Easy","Cybercrime and political conflict","Chapter 10 · Cyberterrorism and Conflict",`Cybercrime|Cyberwarfare|Hacktivism|Cyberterrorism|Digital piracy`,`
@@ -391,7 +391,7 @@ const hardSets=[
 2|A study asks how close contacts transmit techniques and justifications. Which theory is most direct?|Differential association emphasizes learning through relationships.
 3|An offender excuses conduct by claiming there was no real victim. Which concept fits?|This is a neutralization technique.
 4|A youth moves between mainstream and deviant online communities and adopts justifications there. Which concept fits?|Digital drift describes movement between communities and identities.
-5|A theory can overlap with social learning without being identical to it.|Group values and the learning process are related but distinct emphases.
+1|A theory can overlap with social learning without being identical to it.|Group values and the learning process are related but distinct emphases.
 `,2],
 
 ["Hard","Routine activity and opportunity","Session 9 · Slide 4",`Motivated offender|Suitable target|Absence of a capable guardian|Certainty of punishment|General strain`,`
@@ -399,7 +399,7 @@ const hardSets=[
 2|A stolen credential is valuable and easy to use. Which element does it represent?|It is a suitable target.
 1|A person is willing to exploit an available weakness. Which element is this?|That is a motivated offender.
 4|An offender thinks police will likely detect the act. Which different theory concept is this?|That is certainty within deterrence.
-5|Routine activity theory explains the opportunity pattern, not the offender’s motive.|The theory focuses on the convergence of elements.
+1|Routine activity theory explains the opportunity pattern, not the offender’s motive.|The theory focuses on the convergence of elements.
 `,3],
 ["Hard","Situational prevention in cases","Sessions 7 and 9",`Increase effort|Increase risks|Reduce rewards|Reduce provocations|Remove excuses`,`
 1|A service adds multi-step verification so account takeover takes more work. Which technique fits?|The intervention increases effort.
@@ -420,7 +420,7 @@ const hardSets=[
 2|A researcher needs estimates that include unreported victimizations. Which source fits?|NCVS surveys victims about incidents, including unreported ones.
 3|A victim reports an online investment scam to a federal complaint center. Which source fits?|IC3 collects internet-crime complaints.
 4|A survey asks people to disclose their own offending. What is this?|That is an offender self-report survey.
-5|A decline in IC3 complaints alone does not prove internet crime declined.|Complaint reporting and total crime are not identical measures.
+1|A decline in IC3 complaints alone does not prove internet crime declined.|Complaint reporting and total crime are not identical measures.
 `,3],
 ["Hard","Bias and measurement error","Session 10 · Crime measurement",`Dark figure of crime|Recall error|Selection bias|Double counting|Classification inconsistency`,`
 1|Many victims never report incidents, causing official records to miss offenses. What is this gap?|That contributes to the dark figure of crime.
@@ -456,7 +456,7 @@ const hardSets=[
 2|A supposed recruiter requests a fee, then disappears without offering work. Which type fits?|That is employment fraud.
 3|A seller takes payment for a phone that was never intended to ship. Which type fits?|That is products and services fraud.
 4|A fake collector pressures a person to pay a nonexistent balance. Which type fits?|That is phantom debt collection.
-5|Fraudsters may exploit trust even when the initial contact appears ordinary.|The deception can develop gradually.
+1|Fraudsters may exploit trust even when the initial contact appears ordinary.|The deception can develop gradually.
 `,4],
 ["Hard","Scam tactics and pig butchering","Online Fraud · Slides 9–20",`Reciprocity|Scarcity|Authority|Commitment and consistency|Social proof`,`
 1|A scammer gives small gifts, then asks the target to invest to return the favor. Which tactic is central?|The favor creates reciprocity pressure.
@@ -485,14 +485,14 @@ const hardSets=[
 2|A group coordinates attacks while a target cannot defend themselves. Which concept may be present?|The group creates a power imbalance.
 3|A fake account hides the perpetrator’s identity. Which feature is this?|That is anonymity.
 4|Victims fear losing phone access if they report, so avoid telling adults. What data effect follows?|This creates underreporting.
-5|Cyberbullying is often enabled by digital tools but is not necessarily cyber-dependent.|Similar interpersonal behavior can exist offline.
+1|Cyberbullying is often enabled by digital tools but is not necessarily cyber-dependent.|Similar interpersonal behavior can exist offline.
 `,5],
 ["Hard","Cyberstalking and classification","Chapter 9 · Course definitions",`Repeated threats and fear|One insulting message|Audience size alone|Platform popularity|The target’s age alone`,`
 1|A person sends repeated threats, monitors a target, and escalates after being blocked. Which evidence most strongly supports stalking?|Pattern, surveillance, and fear for safety are salient.
 2|One rude comment is posted and removed. What can be concluded about stalking?|One comment alone does not establish a stalking pattern.
 3|A post reaches a large audience but contains no threats or repeated contact. Is audience size enough for stalking?|Audience size alone does not establish stalking.
 4|A social platform is popular among teenagers. Does that decide whether an incident is bullying?|Classification depends on behavior and context.
-5|Victims of stalking may experience fear related to personal safety.|Fear is a key distinction from general harassment.
+1|Victims of stalking may experience fear related to personal safety.|Fear is a key distinction from general harassment.
 `,5],
 ["Hard","IPV and technology","November 3 · Slides 12–20",`Consensual coordination|Coercive monitoring|Financial control|Social isolation|Continued harm after separation`,`
 1|Partners voluntarily share locations and can stop sharing without pressure. Which interpretation is most supported?|The facts describe consensual coordination.
