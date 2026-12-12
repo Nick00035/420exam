@@ -17,11 +17,11 @@ Use the site as a supplement to course slides, lectures, activities, readings, a
 
 ## Local copy
 
-Download the repository and open `index.html`. Keep `questions.js`, `difficulty.js`, `study.js`, `keywords.js`, `theory.js`, and `notes.js` in the same folder. No build tools or dependencies are needed. Progress is saved in the current browser.
+Download the repository and open `index.html`. Keep `questions.js`, `study.js`, `keywords.js`, `theory.js`, and `notes.js` in the same folder. No build tools or dependencies are needed. Progress is saved in the current browser.
 
 ## Main files
 
-- `questions.js` and `difficulty.js`: 600-question practice bank and difficulty-specific sets.
+- `questions.js`: all 600 practice questions, including the Easy, Medium, and Hard sets.
 - `study.js`: quiz behavior and saved progress.
 - `keywords.js`: glossary and keyword practice.
 - `theory.js`: theory questions and definitions/examples.
