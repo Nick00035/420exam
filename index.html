@@ -113,11 +113,17 @@ nav,.row,.controls,.actions{display:flex;align-items:center;justify-content:spac
 .guideFocus{max-width:940px;margin:15px 0 0;padding:0;color:#394447}
 .guideFocus strong{color:#735312;font-size:14px}
 @media(max-width:720px){.guideTopic{padding:19px 1px}.guideTopicHeading h2{font-size:22px}.guideTerm{padding:9px 0}}
+
+.notesList{max-width:1000px;margin:16px 0 40px;padding-left:28px}
+.notesList li{padding:7px 0 7px 5px;line-height:1.62}
+.notesList li::marker{color:#a87919}
+.notesList strong{color:#23343b}
+@media(max-width:700px){.notesList{padding-left:24px}.notesList li{padding-left:2px}}
 </style></head>
 <body>
 <header><div class="wrap"><svg id="print" viewBox="0 0 320 360" aria-hidden="true"></svg><div style="position:relative"><div class="eyebrow brand"><b>CNIT 422</b> Exam practice</div><h1>Cyber Criminology</h1></div><div id="summary"></div></div></header>
 <div class="wrap">
-<div class="tabs" role="navigation" aria-label="Study sections"><a id="studyLink" href="#practice">Practice quiz</a><a id="kwLink" href="#keywords">Keywords</a><a id="trainLink" href="#keyword-practice">Keyword Practice</a><a id="theoryLink" href="#theories">Theories</a><a id="guideLink" href="#study-guide">Study Guide</a></div>
+<div class="tabs" role="navigation" aria-label="Study sections"><a id="studyLink" href="#practice">Practice quiz</a><a id="kwLink" href="#keywords">Keywords</a><a id="trainLink" href="#keyword-practice">Keyword Practice</a><a id="theoryLink" href="#theories">Theories</a><a id="guideLink" href="#study-guide">Notes</a></div>
 <div id="practiceArea">
 <nav><select id="filter" aria-label="Study topic"></select><div class="controls">
 <button id="shuffle"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3M14 9q2-3 4-3h3m-3-3 3 3-3 3"/></svg>Shuffle</button>
@@ -170,9 +176,8 @@ nav,.row,.controls,.actions{display:flex;align-items:center;justify-content:spac
 </div>
 
 <div id="studyGuideArea" class="studyGuide" hidden>
- <div class="guideIntro"><div><h2>Study Guide</h2><p>Course topics, key content, terms and definitions. Use this as a supplement to your slides, lectures, activities, readings and guest lectures.</p></div><input id="guideSearch" type="search" aria-label="Search study guide" placeholder="Search topics and terms"></div>
- <div class="row muted" style="margin:8px 2px 12px"><span id="guideCount"></span><span>Topics are shown vertically</span></div>
- <div id="guideSections"></div>
+ <div class="guideIntro"><div><h2>Notes</h2><p>Important course notes in one continuous list, ordered by chapter. Review key ideas, definitions, and distinctions that are easy to confuse.</p></div></div>
+ <ul id="notesList" class="notesList" aria-label="Course notes"></ul>
 </div>
 <dialog id="example" aria-labelledby="sampleQ"><form method="dialog" class="row"><span class="eyebrow" id="exampleInfo"></span><button>Close</button></form><div id="drillMeter"><div class="bar"><i id="meterFill"></i></div><div class="row muted"><span id="drillMode"></span><span id="drillPoints"></span></div></div><h2 id="sampleQ"></h2><div id="sampleAnswers"></div><div id="sampleResult" role="status"></div><div id="drillControls" class="actions"><button id="drillPrev">← Previous</button><button id="drillNext" class="primary">Next →</button></div><p class="muted">Keyword practice won’t change your exam score.</p></dialog>
 <footer>Independent practice questions · <span id="save">Progress saved in this browser</span></footer></div>
