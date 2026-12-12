@@ -1,7 +1,7 @@
 CNIT 422 - CYBER CRIMINOLOGY
 
 Study and practice site for CNIT 422.
-Website: https://nicholasfig0035.dev/
+Website: https://nicholasfig0035.dev/\nNotes: https://nicholasfig0035.dev/#notes
 
 SECTIONS
 - Practice quiz: 200 original questions across eight course topics, with explanations and source references.
@@ -13,11 +13,11 @@ SECTIONS
 Use the site as a supplement to course slides, lectures, activities, readings, and guest lectures.
 
 LOCAL COPY
-Download the repository and open index.html. Keep questions.js, study.js, keywords.js, theory.js, and guide.js in the same folder. No build tools or dependencies are needed. Progress is saved in the current browser.
+Download the repository and open index.html. Keep questions.js, study.js, keywords.js, theory.js, and notes.js in the same folder. No build tools or dependencies are needed. Progress is saved in the current browser.
 
 MAIN FILES
 questions.js - Practice question bank.
 study.js - Quiz behavior and saved progress.
 keywords.js - Glossary and keyword practice.
 theory.js - Theory questions and definitions/examples.
-guide.js - Course notes and bullet-list rendering.
+notes.js - Course notes and bullet-list rendering.
