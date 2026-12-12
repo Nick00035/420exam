@@ -94,7 +94,7 @@ function renderTheoryDefinitions(){
 document.getElementById('theorySearch').oninput=renderTheoryDefinitions
 tqLink.onclick=()=>switchTheoryPanel('questions');tdLink.onclick=()=>switchTheoryPanel('definitions')
 function showTheorySection(){const active=location.hash==='#theories';const theoryArea=document.getElementById('theoryArea');if(!theoryArea)return
- if(!active){theoryArea.hidden=true;return}
+ if(!active){theoryArea.hidden=true;document.getElementById('theoryLink').setAttribute('aria-current','false');return}
  document.getElementById('practiceArea').hidden=true;document.getElementById('glossary').hidden=true;document.getElementById('keywordTraining').hidden=true;theoryArea.hidden=false;document.getElementById('summary').style.display='none'
  for(const id of ['studyLink','kwLink','trainLink','theoryLink'])document.getElementById(id).setAttribute('aria-current',id==='theoryLink'?'page':'false')
  renderTheoryQuestion();renderTheoryDefinitions();window.scrollTo(0,0)
