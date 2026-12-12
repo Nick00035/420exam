@@ -7,7 +7,7 @@ Open the site: https://nicholasfig0035.dev/
 
 ## Sections
 
-- Practice quiz: 200 original questions across eight course topics, with explanations and source references.
+- Practice quiz: 600 original questions across eight course topics: 200 each for Easy, Medium, and Hard, with explanations and source references.
 - Keywords: searchable glossary with topic filters and five rotating practice questions for each term.
 - Keyword Practice: practice terms by topic or mix all terms; scores stay separate from the exam quiz.
 - Theories: 28 theory questions and a Definitions & Examples view covering 15 theories and related concepts.
@@ -17,11 +17,11 @@ Use the site as a supplement to course slides, lectures, activities, readings, a
 
 ## Local copy
 
-Download the repository and open `index.html`. Keep `questions.js`, `study.js`, `keywords.js`, `theory.js`, and `notes.js` in the same folder. No build tools or dependencies are needed. Progress is saved in the current browser.
+Download the repository and open `index.html`. Keep `questions.js`, `difficulty.js`, `study.js`, `keywords.js`, `theory.js`, and `notes.js` in the same folder. No build tools or dependencies are needed. Progress is saved in the current browser.
 
 ## Main files
 
-- `questions.js`: practice question bank.
+- `questions.js` and `difficulty.js`: 600-question practice bank and difficulty-specific sets.
 - `study.js`: quiz behavior and saved progress.
 - `keywords.js`: glossary and keyword practice.
 - `theory.js`: theory questions and definitions/examples.
