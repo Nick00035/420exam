@@ -154,6 +154,8 @@ nav,.row,.controls,.actions{display:flex;align-items:center;justify-content:spac
  <div class="theorySubnav" role="tablist" aria-label="Theory study sections">
   <button id="theoryQuestionsTab" type="button" aria-current="page">Theory Questions</button>
   <button id="theoryDefinitionsTab" type="button" aria-current="false">Definitions &amp; Examples</button>
+  <button id="theoryWallTab" type="button" aria-current="false">Wall’s Typology</button>
+  <button id="theoryOceanTab" type="button" aria-current="false">OCEAN</button>
  </div>
  <section id="theoryQuestionPanel">
   <div class="theoryQuiz">
@@ -173,6 +175,18 @@ nav,.row,.controls,.actions{display:flex;align-items:center;justify-content:spac
   <div class="row"><h3>Definitions &amp; examples</h3><span class="muted" id="theoryDefinitionCount"></span></div>
   <input id="theorySearch" class="theorySearch" type="search" aria-label="Search theory definitions" placeholder="Search theories, definitions or examples">
   <div id="theoryDefinitions"></div>
+ </section>
+ <section id="theoryWallPanel" hidden>
+  <div class="row"><h3>Wall’s four-category typology</h3><span class="muted">Types of cybercrime</span></div>
+  <p class="muted">Wall’s framework groups cybercrime by the kind of activity or harm involved.</p>
+  <div id="theoryWallDefinitions" class="theoryDefinitions"></div>
+  <p class="guideFocus"><strong>Keep the frameworks distinct.</strong> Wall’s typology describes the type of cybercrime. Cyber-dependent and cyber-enabled describe technology’s role in an offense. The lenses can be used together.</p>
+ </section>
+ <section id="theoryOceanPanel" hidden>
+  <div class="row"><h3>The Five Factor Model</h3><span class="muted">Personality traits</span></div>
+  <p class="muted">OCEAN is a set of five broad dimensions used to describe personality. The course slides present these as dispositions, not as proof that a person will offend.</p>
+  <div id="theoryOceanDefinitions" class="theoryDefinitions"></div>
+  <p class="guideFocus"><strong>OCEAN and PEN:</strong> Extraversion and Neuroticism appear in both models. PEN also includes Psychoticism; OCEAN instead includes Openness, Conscientiousness, and Agreeableness.</p>
  </section>
 </div>
 
