@@ -3,7 +3,7 @@
 Study and practice site for CNIT 422.
 
 Open the site: https://nicholasfig0035.dev/
-Open Notes directly: https://nicholasfig0035.dev/#notes
+
 
 ## Sections
 
