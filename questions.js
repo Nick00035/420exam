@@ -1,16 +1,16 @@
-// Each set has a choice pool, four keyed applications and one true/false item.
-// The first number is the one-based answer in the pool, or 1 true / 0 false.
+// Medium sets keep their four applications and true/false item. Easy and Hard sets use a final true/false row when its key is 1 or 0; otherwise it is multiple choice.
 const topics=['Foundations','Crime theories','Social learning','Prevention & data','Hacking & fraud','Online abuse','Child safety','Conflict & piracy']
 const bank=[]
-function set(title,source,pool,rows){
+function set(title,source,pool,rows,difficulty='Medium',topicOverride=null){
  const choices=pool.split('|')
  rows.trim().split('\n').forEach((row,i)=>{
  const [key,q,why]=row.split('|')
- const options=i===4?['True','False']:choices.slice()
- const answer=options[i===4?1-key:key-1]
+ const isTF=i===4&&(difficulty==='Medium'||key==='0'||key==='1')
+ const options=isTF?['True','False']:choices.slice()
+ const answer=isTF?(key==='1'?'True':'False'):options[Number(key)-1]
  let seed=(bank.length+1)*17231
- if(i!==4)for(let j=4;j>0;j--){seed=seed*16807%2147483647;let k=seed%(j+1);[options[j],options[k]]=[options[k],options[j]]}
- bank.push({id:bank.length,topic:Math.floor(bank.length/25),title,source,q,why,options,answer})
+ if(!isTF)for(let j=options.length-1;j>0;j--){seed=seed*16807%2147483647;let k=seed%(j+1);[options[j],options[k]]=[options[k],options[j]]}
+ bank.push({id:bank.length,topic:topicOverride??Math.floor(bank.length/25),difficulty,title,source,q,why,options,answer})
  })
 }
 set('Crime and norms','Sessions 1–2','Crime only|Deviance only|Both crime and deviance|Neither crime nor deviance|A formal sanction',`
