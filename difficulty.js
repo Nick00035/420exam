@@ -272,7 +272,7 @@ const tierSets=[
 3|An employee uses legitimate access to sell customer data. Which type fits?|That is intentional misuse for profit.
 4|An employee deliberately deletes company files to disrupt work. Which type fits?|That is intentional sabotage.
 1|Insider risk can be accidental, negligent, or deliberate.|Intent and circumstances distinguish the types.
-`,7]
+`,7],
 
 ["Easy","Child safety roles","Chapter 8 · November 10–12",`Browser|Trawler|Secure collector|Groomer|Producer`,`
 1|Someone encounters material unexpectedly and keeps it. Which role is this?|A browser comes across material without actively searching for it.
@@ -280,7 +280,7 @@ const tierSets=[
 3|Someone joins a closed group mainly to gain access. Which role is this?|A secure collector seeks access to a restricted group.
 4|Someone develops contact with a child for exploitation. Which role is this?|That is a groomer.
 5|Someone records abusive material. Which role is this?|That is a producer.
-`,6]
+`,6],
 
 ["Easy","Cyberwarfare and cyberterrorism","Chapter 10 · Cyberterrorism and Conflict",`Cybercrime|Cyberwarfare|Hacktivism|Cyberterrorism|Not enough information`,`
 2|A state military uses a network intrusion to steal another country’s plans. Which category fits?|Military espionage is a strategic cyberwarfare activity.
@@ -558,7 +558,7 @@ const hardSets=[
 3|A worker sells files using valid access credentials. What is this?|That is intentional misuse for profit.
 4|An administrator deliberately deletes backups to interrupt operations. What is this?|That is intentional sabotage.
 5|A breach happens, but investigators have no evidence about decisions or intent.|The outcome alone cannot distinguish accident, negligence, or sabotage.
-`,7]
+`,7],
 
 ["Hard","Theory comparison and evidence","Chapter 13 · Theories of cybercrime",`Neutralization|Moral disengagement|Digital drift|Space transition theory|Empirical validity`,`
 1|An offender says no one was hurt, minimizing the consequences of an act. Which concept fits most directly?|That is a neutralization, specifically denial of injury.
