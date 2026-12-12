@@ -1,6 +1,6 @@
 # CNIT 422 · Cyber Criminology
 
-[Open the practice quiz](https://nick00035.github.io/420exam/)
+[Open the practice quiz](https://nicholasfig0035.dev/420exam/)
 
 GitHub Pages publishes this public site from the root of the main branch. The questions, explanations and answer keys are visible to everyone.
 
