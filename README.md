@@ -1,41 +1,27 @@
 # CNIT 422 · Cyber Criminology
 
-[Open the CNIT 422 study site](https://nicholasfig0035.dev/)
+Study and practice site for CNIT 422.
 
-## What’s included
+Open the site: https://nicholasfig0035.dev/
 
-### Practice quiz
+## Study sections
 
-The exam practice bank has 200 original questions across eight course topics: 160 multiple-choice and 40 true/false questions. Questions include explanations and source references.
+- Practice quiz: 200 original questions across eight course topics, with explanations and source references. Filter by topic, use the question map, retry missed items, or reset progress.
+- Keywords: searchable, topic-filtered glossary with five rotating practice questions for each term.
+- Keyword Practice: practice one question per term within a topic or mix terms from all topics. Scores stay separate from the exam quiz.
+- Theories: 28 theory questions, plus a Definitions & Examples view covering 15 theories and related concepts.
+- Study Guide: 12 course-topic sections displayed as a continuous vertical reading guide, with key content, terms, definitions, sources, and review prompts. Use search to find matching topics.
 
-- Choose a topic or practice all questions. Use the question map to jump between items.
-- Use A–E or 1–5 for multiple-choice answers, T/F for true-or-false items, and the arrow keys to navigate.
-- Retry missed questions or reset a topic. Progress is saved in the current browser on this device.
+The site is a supplemental resource. Refer to course slides, lectures, activities, readings, and guest lectures for authoritative class content.
 
-### Study Guide
+## Using a local copy
 
-The Study Guide organizes course content into topic sections with key ideas, terms, definitions, sources and study prompts. Search across topics and expand each section. Use it as a supplement to course slides, lectures, activities, readings and guest lectures.
+Download the repository and open `index.html`. Keep `questions.js`, `study.js`, `keywords.js`, `theory.js`, and `guide.js` beside it. No build tools or dependencies are required. Progress is saved locally in the current browser.
 
-### Keywords
+## Main files
 
-Search and filter the course glossary, then practice five rotating questions for an individual keyword.
-
-### Keyword Practice
-
-Practice terms by course topic or mix terms from the full glossary. Keyword practice progress is separate from the exam score.
-
-### Theories
-
-Review 28 theory questions grouped by theory. The Definitions & Examples view summarizes 15 theories and related concepts, with a course-relevant example and source for each.
-
-## Local copy
-
-Download the repository and open `index.html`. Keep these JavaScript files in the same folder: `questions.js`, `study.js`, `keywords.js`, `theory.js`, and `guide.js`. No build tools or dependencies are needed. Local progress is separate from the hosted site.
-
-## Files
-
-- `questions.js` contains the 200 practice questions, answer choices, keys, and explanations.
-- `study.js` manages the main practice quiz and its saved progress.
-- `keywords.js` contains the searchable glossary and keyword drills.
-- `theory.js` contains the separate theory question bank and definitions/examples.
-- `guide.js` builds the topic-based study guide from course content and the existing glossary.
+- `questions.js`: exam practice question bank.
+- `study.js`: practice quiz behavior and saved progress.
+- `keywords.js`: glossary and keyword practice.
+- `theory.js`: theory questions and definitions/examples.
+- `guide.js`: topic-based Study Guide content and rendering.
