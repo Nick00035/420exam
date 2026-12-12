@@ -32,11 +32,28 @@ nav,.row,.controls,.actions{display:flex;align-items:center;justify-content:spac
 #sampleAnswers{display:grid;gap:8px}
 #sampleResult:not(:empty){margin-top:14px;border-radius:9px;padding:12px}
 @media(max-width:660px){.find{flex-wrap:wrap}.find input{flex:1 0 100%}.find select{min-width:0;flex:1}#kwItems{padding:0 16px}#kwItems section{align-items:flex-start;flex-direction:column;gap:10px}#example{padding:16px}#kwCount{font-size:12px}header .wrap{min-height:0}}
+#keywordTraining:not([hidden]){display:block;margin:24px 0}
+.intro h2{margin:0}.intro p{margin:6px 0 0;color:#575e61;max-width:680px}
+#mixTerms{flex-shrink:0}
+#drillGroups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px;align-items:start}
+.unit{padding:23px}.unit h3{font-size:21px;margin:6px 0 16px}
+.unit .bar,.unit .bar i{height:6px}.unit p{margin:6px 0 17px}
+.unitActions{display:flex;gap:8px;flex-wrap:wrap}
+.unit details{border-top:1px solid var(--line);margin-top:17px}
+.unit summary{cursor:pointer;padding-top:14px;font-size:14px;font-weight:600}
+.unit details button{width:100%;border:0;justify-content:space-between;text-align:left;padding:9px;margin-top:3px}
+.unit details span{color:#735312;font-size:13px}
+#drillMeter .bar{margin:12px 0}
+#drillPoints{white-space:nowrap}
+#sampleResult div{margin:5px 0}
+#example p{margin-bottom:0}
+#example .actions{padding-top:14px;margin-top:16px}
+@media(max-width:760px){#drillGroups{grid-template-columns:1fr}.unit{padding:18px}.intro{align-items:start;flex-direction:column}.tabs{gap:0;justify-content:space-between}.tabs a{font-size:clamp(11px,3.45vw,15px);padding-inline:0}.intro p{font-size:14px}#drillControls button{font-size:13px;padding:9px}#drillMeter .row{font-size:12px}}
 </style></head>
 <body>
 <header><div class="wrap"><svg id="print" viewBox="0 0 320 360" aria-hidden="true"></svg><div style="position:relative"><div class="eyebrow brand"><b>CNIT 422</b> Exam practice</div><h1>Cyber Criminology</h1></div><div id="summary"></div></div></header>
 <div class="wrap">
-<div class="tabs" role="navigation" aria-label="Study sections"><a id="studyLink" href="#practice">Practice quiz</a><a id="kwLink" href="#keywords">Keywords</a></div>
+<div class="tabs" role="navigation" aria-label="Study sections"><a id="studyLink" href="#practice">Practice quiz</a><a id="kwLink" href="#keywords">Keywords</a><a id="trainLink" href="#keyword-practice">Keyword Practice</a></div>
 <div id="practiceArea">
 <nav><select id="filter" aria-label="Study topic"></select><div class="controls">
 <button id="shuffle"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3M14 9q2-3 4-3h3m-3-3 3 3-3 3"/></svg>Shuffle</button>
@@ -56,7 +73,11 @@ nav,.row,.controls,.actions{display:flex;align-items:center;justify-content:spac
 <div class="find"><input id="kwQuery" type="search" aria-label="Search keywords" placeholder="Search terms, definitions or theorists"><select id="kwTopic" aria-label="Filter keywords by topic"></select><button id="kwClear">Clear</button></div>
 <div class="card" id="kwItems"></div>
 </main>
-<dialog id="example" aria-labelledby="sampleQ"><form method="dialog" class="row"><span class="eyebrow" id="exampleInfo"></span><button>Close</button></form><h2 id="sampleQ"></h2><div id="sampleAnswers"></div><div id="sampleResult" role="status"></div><p class="muted">This question won’t change your quiz score.</p></dialog>
+<main hidden id="keywordTraining">
+<div class="row intro"><div><h2>Keyword Practice</h2><p>Choose a section for one question per term, or pick a keyword for five questions. Scores here are separate from the exam.</p></div><button id="mixTerms">Mix all 155 terms</button></div>
+<div id="drillGroups"></div>
+</main>
+<dialog id="example" aria-labelledby="sampleQ"><form method="dialog" class="row"><span class="eyebrow" id="exampleInfo"></span><button>Close</button></form><div id="drillMeter"><div class="bar"><i id="meterFill"></i></div><div class="row muted"><span id="drillMode"></span><span id="drillPoints"></span></div></div><h2 id="sampleQ"></h2><div id="sampleAnswers"></div><div id="sampleResult" role="status"></div><div id="drillControls" class="actions"><button id="drillPrev">← Previous</button><button id="drillNext" class="primary">Next →</button></div><p class="muted">Keyword practice won’t change your exam score.</p></dialog>
 <footer>Independent practice questions · <span id="save">Progress saved in this browser</span></footer></div>
 <dialog id="confirm"><h3 id="resetTitle"></h3><p id="notice"></p><form method="dialog" class="row"><button value="cancel">Cancel</button><button class="primary" value="yes">Reset</button></form></dialog>
-<script src="questions.js?v=2"></script><script src="study.js?v=2"></script><script src="keywords.js?v=3"></script></body></html>
+<script src="questions.js?v=2"></script><script src="study.js?v=2"></script><script src="keywords.js?v=4"></script></body></html>

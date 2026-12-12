@@ -164,33 +164,348 @@ const normalizeTerm=t=>t.toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+
 const topicMenu=el('kwTopic'),queryBox=el('kwQuery'),modal=el('example')
 topicMenu.add(new Option('All topics','-1'))
 topics.forEach((topic,i)=>topicMenu.add(new Option(topic,i)))
-function sample(item){
- el('sampleQ').textContent=item.q
- el('exampleInfo').textContent=topics[item.topic]+' · Practice only'
+// Each row has a term, a case, a recall question and a distinguishing clue.
+const drills=`Crime|A city makes selling stolen accounts punishable under its criminal code.|Which label depends on a criminal statute even when a group approves of the conduct?|A legal prohibition
+Deviance|A chess club frowns on gloating even though it is legal.|Which label can change when group expectations change but the law stays the same?|Breaking a social norm
+Subculture|A speedrunning community has its own language, status system and rituals.|What do we call a smaller group with customs distinct from those of the wider society?|Shared customs within a larger culture
+Sociology|A researcher studies how family structure and social class influence friendship networks.|Which field takes institutions and social relationships as its central subject?|Social groups and institutions
+Criminology|A study compares offending and victimization rates across cities.|Which field specifically studies crime and society’s response to it?|Offending and victimization
+Psychology|A researcher tests how anxiety affects an individual’s attention.|Which field focuses on individual behavior and mental processes?|Thoughts, emotions and behavior
+Usable security|Designers compare which privacy screen leads to fewer accidental disclosures.|Which field asks whether people can actually use a protective feature correctly?|Ease of using protective controls
+Wall’s typology|An instructor sorts offenses into four groups based on the harm, including trespass and violence.|Which classification system groups online fraud and theft together and treats obscenity separately?|Four categories of online harm
+Cyber-trespass|Someone enters a restricted university system without permission and leaves the data unchanged.|Which of Wall’s categories focuses on crossing a protected boundary?|Unauthorized entry
+Cyber-deception|A fake ticket seller takes payments for seats that do not exist.|Where does Wall place online fraud and theft?|Dishonest acquisition of money or property
+Cyber-violence|A group sends threatening messages to frighten a witness.|Which of Wall’s categories includes targeted online intimidation?|Threats and harmful communications
+Cyber-porn / obscenity|A case concerns the distribution of material prohibited under an obscenity statute.|Which of Wall’s categories concerns offenses defined by sexually explicit content?|Offenses involving obscene material
+Cyber-enabled crime|A long-running mail scam moves to email and reaches many more victims.|Which category has an offline equivalent that technology can expand?|Traditional offense at a new scale
+Cyber-dependent crime|An offense consists entirely of disrupting the availability of a computer network.|Which category requires a computer system as both a means and a target?|No equivalent without computing
+Theory|A researcher explains why closer ties to offending peers might predict more offending.|What goes beyond describing a pattern by explaining why it occurs?|An explanation connecting concepts
+Logical consistency|A model assumes the same decision is both voluntary and involuntary under identical conditions.|Which criterion fails when a conclusion contradicts its own assumptions?|Freedom from contradiction
+Scope|A study asks whether an explanation developed for teenagers also applies to older adults.|Which criterion concerns the boundaries of an explanation?|Range of application
+Parsimony|Two models predict equally well, but one requires fewer assumptions.|Which criterion favors the simpler of two equally effective explanations?|Economy of assumptions
+Testability / falsifiability|A researcher names a result that would prove her explanation wrong.|Which criterion requires the possibility of disproof, even before data are collected?|A possible falsifying observation
+Empirical validity|Repeated studies produce the outcome a model predicted.|Which criterion asks whether the evidence actually supports an explanation?|Support from observed findings
+Usefulness|A school uses a theory to decide which prevention program to adopt.|Which criterion asks whether an explanation can guide real-world decisions?|Practical value
+Merton’s strain theory|A society celebrates wealth while restricting legitimate paths to it for much of the population.|Whose original structural account ties crime rates to a gap between cultural goals and approved opportunities?|Social pressure and unequal access to success
+Conformity|A student earns a license by completing every required course and test.|Which adaptation accepts both conventional goals and approved means?|Accept the goal and the means
+Innovation|A salesperson wants a promotion and falsifies figures to get it.|Which adaptation maintains a conventional goal but substitutes prohibited means?|Keep the goal and break the rules
+Ritualism|A worker abandons hopes of advancement but keeps following office procedures to the letter.|Which adaptation preserves the approved routine after reducing the ambition behind it?|Keep the means and lower the goal
+Retreatism|A person walks away from conventional success and its approved paths without proposing a new system.|Which adaptation rejects both goals and means without replacing them?|Reject both and withdraw
+Rebellion|A movement replaces wealth and competition with its own goals and cooperative rules.|Which adaptation creates alternatives to both the old goals and the old means?|Reject both and replace them
+General strain theory (GST)|Agnew explains how a painful experience can lead to anger and then to criminal coping.|Which individual-level theory includes failure, loss and harmful treatment as sources of pressure?|Negative emotion and coping with strain
+Blocked goal|An applicant never receives a position they have worked toward for years.|Which source of strain concerns a desired outcome that was never achieved?|Failure to attain something valued
+Loss of a positive stimulus|A musician loses a practice space they have enjoyed for years.|Which strain involves removal of a benefit someone already had?|Something valued is taken away
+Negative stimulus|A new supervisor begins humiliating an employee every morning.|Which strain involves introducing an unpleasant condition into someone’s life?|A harmful experience is added
+Objective strain|Researchers judge how upsetting an event is by asking how most members of a group would feel.|Which kind of strain is assessed using a typical group response?|The group’s usual appraisal
+Subjective strain|A student finds a grade devastating even though classmates see it as a good result.|Which kind of strain depends on the affected person’s interpretation?|An individual appraisal
+Vicarious strain|A parent feels distress after watching their child experience discrimination.|Which type of strain comes from harm experienced by someone else?|Witnessing another person’s hardship
+Anticipated strain|An employee worries about a possible closure months before a decision is made.|Which type of strain can occur before the feared event takes place?|Expected future hardship
+Self-control theory|A person grabs a small immediate payoff despite a large risk of future loss.|Which theory do Gottfredson and Hirschi associate with impulsivity and short-term rewards?|Immediate gratification over later costs
+Big Five (OCEAN)|A personality inventory scores openness, conscientiousness, extraversion, agreeableness and neuroticism.|Which framework includes openness and agreeableness alongside three other broad traits?|Five personality dimensions
+Openness|A student seeks out unfamiliar art, ideas and experiences.|Which OCEAN dimension is most closely tied to intellectual curiosity?|Curiosity and novelty
+Conscientiousness|A team member reliably meets deadlines and keeps careful records.|Which OCEAN trait best predicts an organized, dependable work style?|Planning and follow-through
+Extraversion|A student seeks lively group discussions and enjoys meeting strangers.|Which trait shared by OCEAN and PEN concerns sociability?|Social energy
+Agreeableness|A teammate tries to cooperate and readily compromises in disputes.|Which Big Five trait concerns willingness to get along with others?|Cooperation and consideration
+Neuroticism|A student is easily upset and frequently worries about setbacks.|Which trait shared by OCEAN and PEN concerns negative emotional reactivity?|Anxiety and emotional sensitivity
+Eysenck’s PEN model|A researcher measures psychoticism alongside extraversion and neuroticism.|Which three-factor model includes psychoticism?|Three traits including psychoticism
+Social learning theory|Akers explains a student’s behavior through friends, beliefs, copying and consequences together.|Which theory combines differential association, definitions, imitation and reinforcement?|Akers’ four learning mechanisms
+Differential association|A researcher measures how often a teen spends time with close friends who offend.|Which concept emphasizes who provides the setting for learning criminal behavior?|Frequency and closeness of peer contact
+Definitions|A person believes cheating is acceptable whenever an exam seems unfair.|What does Akers call attitudes that favor or oppose a behavior?|Beliefs about acceptable conduct
+Imitation|A newcomer repeats the exact gestures they saw a group leader perform.|Which Akers concept refers specifically to reproducing a model’s actions?|Copying an observed act
+Differential reinforcement|Friends praise a behavior, but repeated penalties eventually outweigh their approval.|Which Akers concept weighs expected rewards against punishments?|Balance of positive and negative consequences
+Vicarious reinforcement|Seeing a classmate earn recognition makes a student more likely to volunteer.|What occurs when an observer is encouraged by a reward someone else receives?|Watching another person get rewarded
+Direct reinforcement|A student receives praise for speaking up and begins participating more.|Which form of reinforcement follows the learner’s own action?|Receiving the reward yourself
+Observational learning|Bandura’s Bobo doll study asks whether children acquire aggressive behavior by watching an adult model.|What broad learning process can take place by watching a model before any personal reward occurs?|Learning by watching a model
+Self-efficacy|A witness believes they can complete a difficult reporting procedure.|Which belief answers “Can I do this?” regardless of what happens afterward?|Confidence in one’s own ability
+Outcome expectation|A student believes reporting a threat will lead to a quick response.|Which belief answers “What will happen if I do this?”|A predicted consequence
+Neutralization and drift|A person temporarily excuses a violation and later returns to following conventional rules.|Which Sykes and Matza framework explains movement between conformity and offending?|Temporarily setting conventional rules aside
+Denial of responsibility|“I had no choice. They forced me.”|Which neutralization denies control over the decision?|Claiming an absence of choice
+Denial of injury|“I put it back. Nobody lost anything.”|Which neutralization disputes the existence of harm?|Claiming no damage occurred
+Denial of the victim|“They cheated everyone else, so they had it coming.”|Which neutralization portrays the target as deserving the outcome?|Blaming the target
+Condemnation of the condemners|“The people accusing me do the same thing every week.”|Which neutralization shifts attention to the critics’ hypocrisy?|Attacking the accusers
+Appeal to higher loyalties|“I broke the rule because my teammates were counting on me.”|Which neutralization puts an obligation to friends above a public rule?|Group duty comes first
+Moral disengagement|Bandura describes how people silence their own moral objections to harmful conduct.|Which broad framework includes language changes, comparisons and shifts in responsibility?|Suspending moral self-restraint
+Euphemistic labeling|An official describes falsifying records as “tidying up the figures.”|Which mechanism uses gentler words to soften wrongdoing?|Sanitized language
+Advantageous comparison|“Compared with what the other team did, our cheating looks harmless.”|Which mechanism makes misconduct look mild by contrasting it with something worse?|A worse act as a reference point
+Displacement of responsibility|An employee says only the supervisor who ordered the act is accountable.|Which Bandura mechanism shifts agency upward to an authority?|Blame follows the chain of command
+Diffusion of responsibility|A crowd member feels little personal guilt because hundreds took part.|Which mechanism spreads accountability among many participants?|Shared blame across a group
+Moral justification|A person portrays harming others as a noble duty for society.|Which mechanism reframes a harmful action as serving a worthy cause?|A higher purpose makes the act seem right
+Routine activity theory (RAT)|A researcher studies where offenders and targets meet without effective supervision.|Which theory explains crime through the convergence of three conditions in time and space?|Offender, target and absent guardian
+Capable guardian|A librarian notices a theft in progress and intervenes.|What role does effective supervision play in routine activity theory?|Someone able to prevent the act
+Suitable target|A visible, valuable and portable object draws the attention of a thief.|Which routine activity element depends on the attractiveness of the person or object at risk?|An attractive opportunity for an offender
+Motivated offender|Someone willing to steal enters the area where a valuable item is unattended.|Which routine activity element supplies willingness to offend?|Readiness to commit the act
+Situational crime prevention (SCP)|A designer changes an environment to make offenses harder, riskier and less rewarding.|Which prevention framework includes five strategies for changing immediate opportunities?|Redesigning the immediate setting
+Increase risks|A store assigns staff to watch exits so shoplifters are more likely to be noticed.|Which situational strategy raises the likelihood of detection?|Greater visibility to observers
+Reduce rewards|An app stops awarding points for posts that violate its rules.|Which prevention strategy removes the payoff from misconduct?|Less benefit from offending
+Reduce provocations|A moderator introduces a cooling-off period to calm an argument.|Which situational strategy addresses triggers such as anger or frustration?|Fewer emotional triggers
+Remove excuses|A testing center clearly displays the rules so students cannot claim ignorance.|Which strategy makes rule breaking harder to justify?|Clear instructions and expectations
+Deterrence|A driver avoids a violation because of the possibility of a penalty.|Which broad theory links the prospect of punishment to decisions about offending?|Consequences discourage offending
+Certainty|A student now expects a much higher chance of being penalized for cheating.|Which deterrence dimension measures the perceived probability of punishment?|Likelihood of a sanction
+Celerity|A penalty now follows a violation within hours instead of weeks.|Which punishment dimension depends on how long an offender waits for consequences?|Speed of punishment
+Severity|A suspension increases from a week to a semester.|Which punishment dimension concerns the magnitude of a penalty?|Harshness of the sanction
+General deterrence|Classmates decide against cheating after watching another student receive a penalty.|Which type of deterrence changes the behavior of bystanders?|Effect on observers
+Specific deterrence|A penalized player decides to avoid a second violation.|Which type of deterrence targets repeat offending by the sanctioned individual?|Effect on the person punished
+NIBRS|A police department submits linked details about multiple victims in a single incident.|Which FBI system collects incident-based reports from participating law enforcement agencies?|National Incident-Based Reporting System
+NCVS|A national household survey asks about victimization regardless of whether police were notified.|Which survey can capture a theft that a household never reported to police?|National Crime Victimization Survey
+IC3|An online fraud victim files a complaint with the FBI’s internet complaint center.|Which FBI service collects internet crime complaints directly from the public?|Internet Crime Complaint Center
+Offender self-report|Researchers ask participants about offenses they themselves committed last year.|Which survey method asks about one’s own offending rather than victimization?|Admissions of personal misconduct
+Dark figure of crime|A researcher estimates the gap between all crimes and those visible in official statistics.|What term describes offenses that official counts leave out?|Hidden share of actual crime
+Recall error|A respondent places a two-year-old incident inside the past six months by mistake.|Which measurement problem arises from inaccurate memory?|Misremembered details
+Selection bias|Researchers estimate campus victimization by recruiting only from a victim support group.|Which bias arises because of who enters the sample?|Unrepresentative recruitment
+Double counting|An analyst adds a police report and an IC3 complaint about the same theft as separate cases.|What error inflates a total when records refer to the same event?|Duplicate incidents
+Classification inconsistency|Two agencies assign different offense labels to otherwise identical reports.|What problem makes data hard to compare when coding practices vary?|Inconsistent categories
+Phone phreaking|Enthusiasts in the 1970s explore the workings of telephone networks.|What early activity centered on telephone systems before modern computer hacking became widespread?|Telephone network exploration
+Hacker ethic|Club members value curiosity, sharing knowledge and judging people by their skills.|What name describes the shared values of early computing communities?|Openness and technical merit
+Crime as a service|An illicit marketplace rents capabilities to customers who cannot develop them themselves.|What economic model separates criminal service providers from paying users?|Rented capabilities
+Rogers’ hacker typology|A researcher sorts hackers by skill, motives and their relationship to an organization.|Which framework includes newcomers, coders and old guard hackers?|A classification of hacker roles
+Newcomer|A novice depends on existing tools and knows little about how they work.|Which Rogers category describes a beginner with limited technical understanding?|Reliance on ready-made tools
+Coder|One member’s main job is writing the software the group uses.|Which Rogers role centers on programming itself?|Developing programs
+Old guard hacker|An experienced enthusiast values intellectual challenge over personal profit.|Which Rogers category is associated with the early tradition of technical exploration?|Veteran motivated by curiosity
+Internal|An employee misuses privileges that come with their position at the affected company.|Which Rogers category describes a person by their position inside the organization?|Organizational access
+Professional criminal|An offender treats cybercrime as a business and selects jobs for their financial returns.|Which Rogers category describes an offender whose primary goal is making money?|Profit as the main motive
+Phantom debt collection|A caller demands payment for a loan the recipient never took out.|Which scam relies on a fictitious obligation to pay?|A nonexistent debt
+Employment fraud|A fake recruiter charges an applicant for placement in a job that never existed.|Which fraud category exploits someone seeking work?|A false job offer
+Prize or grant fraud|A supposed contest winner must pay before collecting imaginary winnings.|Which scam promises an award in exchange for a fee?|A fictitious award
+Products and services fraud|An online store takes payment for shoes it never plans to deliver.|Which scam category covers a dishonest promise to supply goods or perform work?|A purchase that goes unfulfilled
+Charity fraud|A fake relief organization diverts contributions intended for disaster survivors.|Which fraud category exploits the desire to support a cause?|Misappropriated donations
+Relationship or trust fraud|A supposed romantic partner invents a medical emergency and asks for cash without promising a return.|Which category relies on a personal bond to obtain assistance without an investment pitch?|Exploitation of personal trust alone
+Investment fraud|An anonymous broker promises guaranteed profits on a fictional fund.|Which category centers on the promise of a financial return?|A fraudulent promise of gains
+Pig butchering|A new online friend cultivates trust for months before asking for progressively larger investments.|What term describes the long-running combination of relationship fraud and investment fraud?|Trust building followed by escalating deposits
+Social proof|A shopper chooses a product because thousands of reviewers appear to recommend it.|Which persuasion principle uses other people’s choices as evidence?|Following the crowd
+Commitment and consistency|A person agrees to a larger request to avoid contradicting a smaller promise they already made.|Which principle creates pressure to stay aligned with earlier decisions?|Sticking to a prior commitment
+Reciprocity|A recipient feels obligated to donate after receiving a free gift.|Which principle makes a favor feel like a debt?|Returning a favor
+Authority|A caller’s supposed official rank persuades a listener to cooperate.|Which persuasion principle depends on perceived expertise or position?|Trust in status or credentials
+Scarcity|A buyer acts quickly because the listing claims only one item remains.|Which principle increases perceived value by limiting availability?|Limited time or supply
+Liking|A customer trusts a salesperson because they share hobbies and interests.|Which persuasion principle depends on personal affinity?|Rapport and similarity
+Cyberbullying|Several teens repeatedly humiliate a younger classmate in a group chat where they control the audience.|Which course term emphasizes repeated intentional harm between minors and unequal power?|Repeated peer abuse between minors
+Cyberharassment|An adult receives a hostile personal message without subsequent contact or threats.|Which broad course term can include an isolated abusive message involving adults?|Unwanted abusive communication
+Cyberstalking|A former acquaintance repeatedly tracks and threatens a person who now fears for their safety.|Which term describes escalating unwanted contact that causes fear for personal safety?|Repeated threats or frightening surveillance
+Digital self-harm|A student uses an anonymous profile to post cruel messages about themselves.|Which behavior involves the apparent target also being the author of the abuse?|Self-directed anonymous abuse
+Power imbalance|A popular student can mobilize a large audience against a classmate with little support.|Which factor makes it harder for one side to defend itself?|Unequal social influence
+Persistence|An embarrassing post keeps resurfacing years after the original incident.|Which property allows digital harm to continue long after publication?|Content remains accessible
+Anonymity|A target cannot tell who wrote a hostile message.|Which property concerns the concealment of the sender’s identity?|An unknown author
+Underreporting|Students stay silent about abuse because they fear losing their phones.|Which process causes complaint numbers to fall short when victims choose not to speak up?|Incidents left unreported
+Intimate partner violence (IPV)|A study examines threats, isolation and physical harm within romantic relationships as a group.|Which broad term covers abuse by a current or former romantic partner?|Abuse within a partner relationship
+Cycle of abuse|A case study describes rising tension, an incident, apologies and a period of calm.|Which model describes four possible recurring stages of relationship abuse?|Tension, incident, reconciliation and calm
+Coercive monitoring|A partner threatens consequences unless given constant access to another person’s messages.|Which behavior turns surveillance into a means of controlling a partner?|Compelled surveillance
+Dual-use technology|The same map feature can help friends meet voluntarily or let someone control a partner’s movements.|What concept explains how an everyday tool can serve both beneficial and harmful purposes?|One feature with contrasting uses
+Financial control|A partner blocks access to money needed for food or transport.|Which form of control restricts someone’s economic independence?|Restricted access to resources
+Social isolation|A partner pressures someone to stop seeing friends and relatives.|What tactic separates someone from their support network?|Cutting off social support
+Krone’s typology|A researcher classifies child exploitation cases by whether the main behavior involves collection, contact or sharing.|Which framework distinguishes browsers, trawlers and collectors?|An offender classification based on exploitation behaviors
+Browser|A case involves accidental discovery and retention of abuse material.|Which Krone category involves a chance encounter followed by keeping the material?|Incidental discovery
+Trawler|A case involves intentionally seeking abuse material on the open web without trading.|Which Krone category emphasizes an active public search rather than chance discovery?|Deliberate searching
+Non-secure collector|A collector exchanges material in open groups to expand a collection.|Which Krone category describes collection through unrestricted exchanges?|Open trading for collection
+Secure collector|A collector exchanges material only in restricted groups.|Which Krone category describes a collector who trades in closed settings?|Restricted trading for collection
+Groomer|The main concern is an adult developing contact with a child for exploitation.|Which role focuses on forming an exploitative relationship with a child?|Exploitative relationship building
+Producer|A case centers on making a recording of abuse.|Which role in Krone’s model centers on creating the recorded material?|Recording abuse
+Distributor|A case centers on disseminating material to others rather than expanding a collection.|Which Krone role makes sharing the primary activity?|Dissemination as the main goal
+Physical abuser|The central offense in a case is direct contact abuse, with any recording secondary.|Which Krone role centers on physical contact abuse?|Direct physical abuse
+Sextortion|A person demands payment by threatening to share private intimate images.|What term describes coercion through threatened disclosure of intimate images?|Image-based extortion
+Sharenting|A parent creates a public online diary documenting a child’s life.|What is the term for adults posting about their own children online?|A digital footprint created by parents
+Deceptive design / dark patterns|An app makes acceptance obvious but hides the option to decline.|What term covers interface choices designed to mislead people into unwanted decisions?|Manipulative interface choices
+Safety by Design|A team considers risks to children at every stage of product development, starting before launch.|Which framework combines provider responsibility, user empowerment and transparency?|Preventing harm during product development
+Service provider responsibility|A service turns on protective settings for minors automatically.|Which safety principle assigns the duty to reduce foreseeable harm to the platform itself?|Protective defaults set by the provider
+User empowerment and autonomy|An app gives users clear controls over who can contact them.|Which safety principle emphasizes meaningful personal choice?|Control in the user’s hands
+Transparency and accountability|A platform publishes moderation outcomes, explains removals and reports appeal decisions.|Which safety principle makes the platform’s performance open to scrutiny?|Public explanations and oversight
+Price transparency|A game displays the real dollar amount next to every purchase made in tokens.|Which design choice helps customers see how much they will spend?|Clear monetary costs
+Probability disclosure|A game shows the chance of receiving each reward before a player buys a randomized item.|Which disclosure lets a buyer evaluate how likely a rare reward is?|Visible odds
+Data minimization|An app asks only for a city when it has no need for an exact address.|Which principle limits collection to information needed for a purpose?|Only necessary data
+Hacktivism|Protesters use a digital campaign to advocate political change without causing widespread fear.|Which term describes online activism driven by a cause rather than profit?|Digital protest
+Cyberterrorism|An ideologically motivated digital attack creates widespread public fear to force political change.|Which course category requires both ideological motivation and widespread fear?|Ideology combined with public fear
+Cyberwarfare|A state uses digital operations to support a military campaign.|Which term describes cyber operations in pursuit of military or strategic objectives?|Strategic operations in conflict
+Digital piracy|A group distributes copyrighted movies online without permission or a legal exception.|What term covers unauthorized copying or distribution of protected digital works?|Copyright infringement involving digital works
+Digital vigilantism|An online crowd organizes its own punishment for someone it believes broke a rule.|Which term emphasizes a group imposing punishment outside formal procedures?|Informal online punishment
+Doxxing|Someone publishes another person’s private home address without permission for attention.|Which term describes revealing private identifying information regardless of motive?|Exposure of private identity details
+Insider risk|A company assesses the potential for both mistakes and deliberate misuse by authorized staff.|What umbrella term covers harm that can arise from trusted access?|Risk from authorized access
+Accidental disclosure|A software error exposes information despite an employee following the required procedure.|What is the narrowest label for an unintended release with no evidence of negligence?|Unintentional exposure despite precautions
+Negligent handling|An employee ignores a mandatory check to save time, causing an unintended leak.|What term applies when someone disregards a required precaution without intending the harm?|Failure to exercise required care
+Sabotage|An employee intentionally destroys company files to disrupt operations.|Which term describes deliberate damage intended to prevent work from continuing?|Intentional disruption`.split('\n').map((line,id)=>{
+ const [term,caseText,recall,clue]=line.split('|')
+ const entry=terms.find(t=>t.term===term)
+ return {...entry,id,caseText,recall,clue,topic:entry.item.topic}
+})
+const groups=topics.map((_,i)=>drills.filter(d=>d.topic===i))
+const modes=['Scenario','Definition','Recall','Key clue','Identify the term']
+function shuffledCopy(values){
+ const copy=values.slice()
+ for(let i=copy.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[copy[i],copy[j]]=[copy[j],copy[i]]
+ }
+ return copy
+}
+// Prefer related alternatives. Avoid broad parent terms when testing subtypes.
+const families=[[0,6],[7,13],[14,20],[21,26],[27,34],[35,42],[43,52],[53,58],[59,64],[65,68],[69,73],[74,79],[80,83],[84,88],[89,92],[93,97],[98,105],[106,111],[112,115],[116,119],[120,125],[126,134],[135,138],[139,144],[145,150],[151,154]]
+const parents=[7,21,27,36,42,43,50,53,59,65,69,74,92,120,126,138,151]
+function makeDrill(d,mode){
+ const [lo,hi]=families.find(([a,b])=>d.id>=a&&d.id<=b)
+ const valid=x=>x!==d&&!parents.includes(x.id)&&
+  ![[104,105],[112,113],[113,114],[120,122],[120,124],[120,125],[145,146],[145,147],[146,147],[149,150]].some(g=>g.includes(d.id)&&g.includes(x.id))
+ const close=shuffledCopy(drills.slice(lo,hi+1).filter(valid))
+ const rest=shuffledCopy(groups[d.topic].filter(x=>valid(x)&&!close.includes(x)))
+ const options=shuffledCopy([d,...close.concat(rest).slice(0,3)])
+ const prompts=[
+  d.caseText+' Which course concept best fits this example?',
+  'Which definition best describes '+d.term+'?',
+  d.recall,
+  'Which clue would help you recognize '+d.term+' in a case?',
+  'Which term matches this definition? “'+d.definition+'”'
+ ]
+ const field=mode===1?'definition':mode===3?'clue':'term'
+ return {d,mode,prompt:prompts[mode],options:options.map(x=>x[field]),answer:d[field],picked:null}
+}
+const progressKey='cnit422.keywords.v1'
+let records={}
+try{records=JSON.parse(localStorage.getItem(progressKey))||{}}catch{}
+function saveDrills(){
+ try{localStorage.setItem(progressKey,JSON.stringify(records))}catch{el('save').textContent='Keyword progress is available for this visit only'}
+}
+const seen=d=>records[d.term]||{}
+const passed=d=>modes.filter((_,i)=>seen(d)[i]===true).length
+function nextMode(d){
+ const untried=modes.findIndex((_,i)=>seen(d)[i]===undefined)
+ if(untried!==-1)return untried
+ const missed=modes.findIndex((_,i)=>seen(d)[i]===false)
+ return missed<0?0:missed
+}
+let round=[],cursor=0,unit='',fin=false
+function openDrills(items,label){
+ round=items
+ cursor=0
+ unit=label
+ fin=false
+ showDrill()
+ if(!modal.open)modal.showModal()
+}
+function oneTerm(d){
+ const start=nextMode(d)
+ openDrills(modes.map((_,i)=>makeDrill(d,(start+i)%5)),'Single keyword')
+}
+function studySet(items,title){
+ // One question per term, moving to new formats on later rounds.
+ openDrills(shuffledCopy(items).map(d=>makeDrill(d,nextMode(d))),title)
+}
+function jumpDrill(i){
+ cursor=i
+ fin=false
+ showDrill()
+}
+function finishRound(){
+ fin=true
+ const missed=round.filter(x=>x.picked!==x.answer)
+ el('exampleInfo').textContent='Round complete'
+ el('sampleQ').textContent=(round.length-missed.length)+' of '+round.length+' correct'
+ const list=el('sampleAnswers')
+ list.replaceChildren()
+ if(missed.length)list.append(button('Retry missed ('+missed.length+')',()=>openDrills(missed.map(x=>makeDrill(x.d,x.mode)),unit),'primary'))
+ list.append(button('Practice again',()=>openDrills(round.map(x=>makeDrill(x.d,x.mode)),unit)))
+ el('sampleResult').replaceChildren()
+ el('sampleResult').className=''
+ el('drillControls').hidden=true
+ el('drillMeter').hidden=true
+ modal.scrollTop=0
+}
+function showDrill(){
+ const q=round[cursor],d=q.d
  const list=el('sampleAnswers'),result=el('sampleResult')
+ el('drillControls').hidden=false
+ el('drillMeter').hidden=false
+ el('exampleInfo').textContent=unit+' · '+(cursor+1)+' of '+round.length
+ el('drillMode').textContent=(unit===topics[d.topic]?'':topics[d.topic]+' · ')+modes[q.mode]
+ el('drillPoints').textContent=round.filter(x=>x.picked===x.answer).length+' correct'
+ el('meterFill').style.width=100*round.filter(x=>x.picked!==null).length/round.length+'%'
+ el('sampleQ').textContent=q.prompt
  list.replaceChildren()
  result.replaceChildren()
  result.className=''
- item.options.forEach((option,j)=>{
- const b=button(option,()=>{
-  Array.from(list.children).forEach((other,i)=>{
-   other.disabled=true
-   if(item.options[i]===item.answer)other.classList.add('ok')
-   else if(b===other)other.classList.add('bad')
-  })
-  const right=option===item.answer
-  result.className=right?'ok':'bad'
-  result.textContent=(right?'Correct. ':'Correct answer — '+item.answer+'. ')+item.why
-  result.scrollIntoView({block:'nearest'})
- },'option')
- const letter=document.createElement('b')
- letter.textContent='ABCDE'[j]
- b.prepend(letter)
- list.append(b)
+ q.options.forEach((option,j)=>{
+  const b=button(option,()=>{
+   if(q.picked!==null)return
+   q.picked=option
+   records[d.term]={...seen(d),[q.mode]:option===q.answer}
+   saveDrills()
+   showDrill()
+   el('drillNext').focus({preventScroll:true})
+   el('drillControls').scrollIntoView({block:'nearest'})
+  },'option')
+  const letter=document.createElement('b')
+  letter.textContent='ABCD'[j]
+  b.prepend(letter)
+  if(q.picked!==null){
+   b.disabled=true
+   if(option===q.answer)b.classList.add('ok')
+   else if(option===q.picked)b.classList.add('bad')
+  }
+  list.append(b)
  })
- modal.showModal()
+ if(q.picked!==null){
+  const correct=q.picked===q.answer
+  result.className=correct?'ok':'bad'
+  const heading=document.createElement('strong')
+  heading.textContent=(correct?'Correct · ':'Answer · ')+d.term
+  const info=document.createElement('div')
+  info.textContent=q.mode===1||q.mode===4?d.caseText:d.definition
+  const cite=document.createElement('small')
+  cite.textContent=d.item.source
+  result.append(heading,info,cite)
+ }
+ el('drillPrev').disabled=cursor===0
+ const remaining=round.findIndex(x=>x.picked===null)
+ el('drillNext').textContent=cursor<round.length-1?'Next →':remaining<0?'Results →':remaining===cursor?'Results →':'Next unanswered →'
+ el('drillNext').disabled=cursor===round.length-1&&remaining===cursor
  modal.scrollTop=0
 }
+el('drillPrev').onclick=()=>jumpDrill(cursor-1)
+el('drillNext').onclick=()=>{
+ if(cursor<round.length-1)return jumpDrill(cursor+1)
+ const pending=round.findIndex(x=>x.picked===null)
+ if(pending>=0)return jumpDrill(pending)
+ finishRound()
+}
+document.addEventListener('keydown',e=>{
+ if(!modal.open||fin||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  e.preventDefault()
+  el(e.key==='ArrowRight'?'drillNext':'drillPrev').click()
+ }else if(/^[a-d1-4]$/i.test(e.key)){
+  e.preventDefault()
+  el('sampleAnswers').children['abcd1234'.indexOf(e.key.toLowerCase())%4]?.click()
+ }
+})
+function buildGroups(){
+ const container=el('drillGroups')
+ const expanded=Array.from(container.querySelectorAll('details')).map(node=>node.open)
+ container.replaceChildren()
+ groups.forEach((group,i)=>{
+  const card=document.createElement('section')
+  card.className='card unit'
+  const earned=group.reduce((n,x)=>n+passed(x),0)
+  const total=group.length*5
+  card.innerHTML='<div class="row"><span class="eyebrow">Topic '+String(i+1).padStart(2,'0')+'</span><span class="muted">'+group.length+' terms</span></div><h3>'+topics[i]+'</h3><div class="bar"><i style="width:'+100*earned/total+'%"></i></div><p class="muted">'+earned+' of '+total+' questions correct</p>'
+  const controls=document.createElement('div')
+  controls.className='unitActions'
+  controls.append(button('Practice section →',()=>studySet(group,topics[i]),'primary'))
+  const missed=group.flatMap(d=>modes.flatMap((_,k)=>seen(d)[k]===false?[{d,k}]:[]))
+  if(missed.length)controls.append(button('Retry missed ('+missed.length+')',()=>openDrills(shuffledCopy(missed).map(({d,k})=>makeDrill(d,k)),topics[i])))
+  card.append(controls)
+  const picker=document.createElement('details')
+  picker.open=expanded[i]||false
+  picker.innerHTML='<summary>Choose a keyword</summary>'
+  group.slice().sort((a,b)=>a.term.localeCompare(b.term)).forEach(d=>{
+   const b=button(d.term,()=>oneTerm(d))
+   const score=document.createElement('span')
+   score.textContent=passed(d)+'/5'
+   b.append(score)
+   picker.append(b)
+  })
+  card.append(picker)
+  container.append(card)
+ })
+}
+el('mixTerms').onclick=()=>studySet(drills,'All topics')
+modal.addEventListener('close',()=>{
+ if(location.hash==='#keyword-practice')buildGroups()
+})
 function listTerms(){
  const words=normalizeTerm(queryBox.value).split(' ')
  const items=terms.filter(({term,definition,item})=>{
@@ -208,8 +523,8 @@ function listTerms(){
   const entry=document.createElement('section')
   const group=document.createElement('div')
   group.append(label('h3',term),label('p',definition),label('small',topics[item.topic]+' · '+item.source,'muted'))
-  const practice=button('Practice →',()=>sample(item))
-  practice.setAttribute('aria-label','Practice a question related to '+term)
+  const practice=button('Practice 5 →',()=>oneTerm(drills.find(d=>d.term===term)))
+  practice.setAttribute('aria-label','Practice five questions on '+term)
   entry.append(group,practice)
   holder.append(entry)
  }
@@ -220,10 +535,14 @@ el('kwClear').onclick=()=>{topicMenu.value='-1';queryBox.value='';listTerms();qu
 function switchSection(){
  const show=location.hash==='#keywords'
  if(modal.open)modal.close()
- el('practiceArea').hidden=show
+ const training=location.hash==='#keyword-practice'
+ el('keywordTraining').hidden=!training
+ el('practiceArea').hidden=show||training
+ el('trainLink').setAttribute('aria-current',training?'page':'false')
+ if(training)buildGroups()
  el('glossary').hidden=!show
- el('summary').style.display=show?'none':''
- el('studyLink').setAttribute('aria-current',show?'false':'page')
+ el('summary').style.display=show||training?'none':''
+ el('studyLink').setAttribute('aria-current',show||training?'false':'page')
  el('kwLink').setAttribute('aria-current',show?'page':'false')
  if(show)listTerms()
  window.scrollTo(0,0)
