@@ -111,7 +111,7 @@ function render(){
  map();save()
 }
 document.addEventListener('keydown',e=>{
- if(el('confirm').open||e.target.tagName==='SELECT'||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return
+ if(el('practiceArea').hidden||el('confirm').open||e.target.tagName==='SELECT'||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return
  const k=e.key.toLowerCase()
  if(k==='arrowleft'||k==='arrowright'){e.preventDefault();el(k==='arrowleft'?'prev':'next').click();return}
  const buttons=el('answers').children
