@@ -17,23 +17,23 @@ const guideNorm=s=>s.toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'
 function buildStudyGuide(){
  const holder=document.getElementById('guideSections');if(!holder)return;holder.replaceChildren();
  const query=guideNorm(document.getElementById('guideSearch').value||'');let shown=0;
- for(const [i,section] of guideSections.entries()){
+ for(const section of guideSections){
   const selected=section.terms.map(guideNorm);
   const entries=terms.filter(item=>selected.includes(guideNorm(item.term)));
   const haystack=guideNorm([section.title,section.tag,section.overview,section.content.join(' '),section.focus,...entries.flatMap(item=>[item.term,item.definition])].join(' '));
   if(query&&!haystack.includes(query))continue;shown++;
-  const details=document.createElement('details');details.className='guideTopic card';details.open=!query&&i===0;
-  const summary=document.createElement('summary');summary.innerHTML='<span><small>'+section.tag+'</small><strong>'+section.title+'</strong></span><span class="guideCount">'+entries.length+' key terms</span>';
-  const body=document.createElement('div');body.className='guideBody';
-  const overview=document.createElement('p');overview.className='guideOverview';overview.textContent=section.overview;body.append(overview);
-  const contentHeading=document.createElement('h3');contentHeading.textContent='Content to review';body.append(contentHeading);
-  const points=document.createElement('ul');for(const item of section.content){const li=document.createElement('li');li.textContent=item;points.append(li)}body.append(points);
-  const termsHeading=document.createElement('h3');termsHeading.textContent='Key terms and definitions';body.append(termsHeading);
-  const grid=document.createElement('div');grid.className='guideTerms';
-  for(const item of entries){const card=document.createElement('div');card.className='guideTerm';const name=document.createElement('strong');name.textContent=item.term;const definition=document.createElement('p');definition.textContent=item.definition;const source=document.createElement('small');source.textContent=topics[item.item.topic]+' · '+item.item.source;card.append(name,definition,source);grid.append(card)}
-  body.append(grid);
-  const focus=document.createElement('aside');focus.className='guideFocus';focus.innerHTML='<strong>Study focus</strong>';const focusText=document.createElement('p');focusText.textContent=section.focus;focus.append(focusText);body.append(focus);
-  details.append(summary,body);holder.append(details)
+  const block=document.createElement('section');block.className='guideTopic';
+  const heading=document.createElement('div');heading.className='guideTopicHeading';
+  const tag=document.createElement('small');tag.textContent=section.tag;
+  const title=document.createElement('h2');title.textContent=section.title;
+  heading.append(tag,title);block.append(heading);
+  const overview=document.createElement('p');overview.className='guideOverview';overview.textContent=section.overview;block.append(overview);
+  for(const item of section.content){const p=document.createElement('p');p.className='guideContent';p.textContent=item;block.append(p)}
+  const glossary=document.createElement('div');glossary.className='guideTerms';
+  for(const item of entries){const line=document.createElement('p');line.className='guideTerm';const name=document.createElement('strong');name.textContent=item.term+': ';const definition=document.createElement('span');definition.textContent=item.definition;const source=document.createElement('small');source.textContent=topics[item.item.topic]+' · '+item.item.source;line.append(name,definition,document.createElement('br'),source);glossary.append(line)}
+  block.append(glossary);
+  const focus=document.createElement('p');focus.className='guideFocus';const focusLabel=document.createElement('strong');focusLabel.textContent='Review focus: ';focus.append(focusLabel,document.createTextNode(section.focus));block.append(focus);
+  holder.append(block)
  }
  document.getElementById('guideCount').textContent=shown+' of '+guideSections.length+' topics';
  if(!shown){const empty=document.createElement('p');empty.className='muted';empty.textContent='No matching topics. Try a broader search.';holder.append(empty)}
