@@ -49,11 +49,33 @@ nav,.row,.controls,.actions{display:flex;align-items:center;justify-content:spac
 #example p{margin-bottom:0}
 #example .actions{padding-top:14px;margin-top:16px}
 @media(max-width:760px){#drillGroups{grid-template-columns:1fr}.unit{padding:18px}.intro{align-items:start;flex-direction:column}.tabs{gap:0;justify-content:space-between}.tabs a{font-size:clamp(11px,3.45vw,15px);padding-inline:0}.intro p{font-size:14px}#drillControls button{font-size:13px;padding:9px}#drillMeter .row{font-size:12px}}
+
+.theoryArea{margin:24px 0 35px}
+.theorySubnav{display:flex;gap:8px;margin:18px 0}
+.theorySubnav button[aria-current=page]{background:#fff3d4;border-color:#deaf53;color:#725219}
+.theoryIntro{margin-bottom:18px}
+.theoryIntro h2{margin:0}
+.theoryIntro p{margin:5px 0 0;color:#575e61}
+.theoryQuiz{max-width:850px}
+.theoryQuiz .row{flex-wrap:wrap}
+.theoryQuiz select{min-width:min(250px,100%)}
+.theoryQuiz .card{padding:28px}
+.theoryQuiz h2{margin-top:12px}
+#theoryChoices{display:grid;gap:10px}
+#theoryFeedback:not(:empty){padding:14px;border-radius:10px;margin-top:15px}
+#theoryFeedback p{margin:5px 0}
+#theoryDefinitions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.theoryDefinition{padding:22px}
+.theoryDefinition h3{margin:7px 0 10px}
+.theoryDefinition p{margin:8px 0}
+.theoryExample{margin-top:12px;color:#735312;font-size:13px;font-weight:700}
+.theorySearch{width:100%;font:inherit;color:inherit;border:1px solid var(--line);border-radius:9px;padding:12px;margin-top:14px}
+@media(max-width:700px){.theoryQuiz .card{padding:19px}.theoryDefinition{padding:17px}#theoryDefinitions{grid-template-columns:1fr}.theorySubnav{gap:6px}.theorySubnav button{flex:1;padding:9px 7px;font-size:13px}.theoryQuiz nav{align-items:stretch;flex-direction:column}.theoryQuiz select{width:100%}}
 </style></head>
 <body>
 <header><div class="wrap"><svg id="print" viewBox="0 0 320 360" aria-hidden="true"></svg><div style="position:relative"><div class="eyebrow brand"><b>CNIT 422</b> Exam practice</div><h1>Cyber Criminology</h1></div><div id="summary"></div></div></header>
 <div class="wrap">
-<div class="tabs" role="navigation" aria-label="Study sections"><a id="studyLink" href="#practice">Practice quiz</a><a id="kwLink" href="#keywords">Keywords</a><a id="trainLink" href="#keyword-practice">Keyword Practice</a></div>
+<div class="tabs" role="navigation" aria-label="Study sections"><a id="studyLink" href="#practice">Practice quiz</a><a id="kwLink" href="#keywords">Keywords</a><a id="trainLink" href="#keyword-practice">Keyword Practice</a><a id="theoryLink" href="#theories">Theories</a></div>
 <div id="practiceArea">
 <nav><select id="filter" aria-label="Study topic"></select><div class="controls">
 <button id="shuffle"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3M14 9q2-3 4-3h3m-3-3 3 3-3 3"/></svg>Shuffle</button>
@@ -77,7 +99,34 @@ nav,.row,.controls,.actions{display:flex;align-items:center;justify-content:spac
 <div class="row intro"><div><h2>Keyword Practice</h2><p>Choose a section for one question per term, or pick a keyword for five questions. Scores here are separate from the exam.</p></div><button id="mixTerms">Mix all 155 terms</button></div>
 <div id="drillGroups"></div>
 </main>
-<dialog id="example" aria-labelledby="sampleQ"><form method="dialog" class="row"><span class="eyebrow" id="exampleInfo"></span><button>Close</button></form><div id="drillMeter"><div class="bar"><i id="meterFill"></i></div><div class="row muted"><span id="drillMode"></span><span id="drillPoints"></span></div></div><h2 id="sampleQ"></h2><div id="sampleAnswers"></div><div id="sampleResult" role="status"></div><div id="drillControls" class="actions"><button id="drillPrev">← Previous</button><button id="drillNext" class="primary">Next →</button></div><p class="muted">Keyword practice won’t change your exam score.</p></dialog>
+
+<div id="theoryArea" class="theoryArea" hidden>
+ <div class="theoryIntro"><h2>Theory Practice</h2><p>Practice questions on the theories from class, then review each theory’s definition and a concrete example.</p></div>
+ <div class="theorySubnav" role="tablist" aria-label="Theory study sections">
+  <button id="theoryQuestionsTab" type="button" aria-current="page">Theory Questions</button>
+  <button id="theoryDefinitionsTab" type="button" aria-current="false">Definitions &amp; Examples</button>
+ </div>
+ <section id="theoryQuestionPanel">
+  <div class="theoryQuiz">
+   <nav><select id="theoryFilter" aria-label="Filter questions by theory"></select><div class="controls">
+    <button id="theoryShuffle" type="button">Shuffle</button><button id="theoryReset" type="button">Reset theory score</button>
+   </div></nav>
+   <article class="card">
+    <div class="row"><span class="num" id="theoryPosition"></span><span class="muted" id="theoryScore"></span></div>
+    <div class="bar"><i id="theoryProgress"></i></div>
+    <div id="theoryCategory" class="eyebrow"></div><h2 id="theoryQuestion"></h2>
+    <div id="theoryChoices"></div><div id="theoryFeedback" role="status"></div>
+    <div class="actions"><button id="theoryPrevious" type="button">← &nbsp; Previous</button><button id="theoryNext" class="primary" type="button">Next →</button></div>
+   </article>
+  </div>
+ </section>
+ <section id="theoryDefinitionPanel" hidden>
+  <div class="row"><h3>Definitions &amp; examples</h3><span class="muted" id="theoryDefinitionCount"></span></div>
+  <input id="theorySearch" class="theorySearch" type="search" aria-label="Search theory definitions" placeholder="Search theories, definitions or examples">
+  <div id="theoryDefinitions"></div>
+ </section>
+</div>
+\n<dialog id="example" aria-labelledby="sampleQ"><form method="dialog" class="row"><span class="eyebrow" id="exampleInfo"></span><button>Close</button></form><div id="drillMeter"><div class="bar"><i id="meterFill"></i></div><div class="row muted"><span id="drillMode"></span><span id="drillPoints"></span></div></div><h2 id="sampleQ"></h2><div id="sampleAnswers"></div><div id="sampleResult" role="status"></div><div id="drillControls" class="actions"><button id="drillPrev">← Previous</button><button id="drillNext" class="primary">Next →</button></div><p class="muted">Keyword practice won’t change your exam score.</p></dialog>
 <footer>Independent practice questions · <span id="save">Progress saved in this browser</span></footer></div>
 <dialog id="confirm"><h3 id="resetTitle"></h3><p id="notice"></p><form method="dialog" class="row"><button value="cancel">Cancel</button><button class="primary" value="yes">Reset</button></form></dialog>
-<script src="questions.js?v=2"></script><script src="study.js?v=2"></script><script src="keywords.js?v=4"></script></body></html>
+<script src="questions.js?v=2"></script><script src="study.js?v=2"></script><script src="keywords.js?v=4"></script><script src="theory.js?v=1"></script></body></html>
