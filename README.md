@@ -1,8 +1,8 @@
 # CNIT 422 · Cyber Criminology
 
-[Open the private practice site](https://cnit-420exam.nick0707070.chatgpt.site)
+[Open the practice quiz](https://nick00035.github.io/420exam/)
 
-Sign in with the owner's ChatGPT account. This repository holds the source copy. The private deployment is separate from GitHub Pages. Changes here do not automatically update the hosted site.
+GitHub Pages publishes this public site from the root of the main branch. The questions, explanations and answer keys are visible to everyone.
 
 ## Practice
 
@@ -17,4 +17,4 @@ The bank includes 160 multiple-choice questions and 40 true/false questions in e
 
 Download the repository and open `index.html` with both JavaScript files in the same folder. No build or dependencies are needed. Local progress is separate from the hosted site.
 
-`questions.js` contains the prompts, options, answer keys and explanations. `study.js` manages navigation and scoring. Keep hosting access restricted since the answer bank is delivered to the browser.
+`questions.js` contains the prompts, options, answer keys and explanations. `study.js` manages navigation and scoring.
