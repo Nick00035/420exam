@@ -281,6 +281,14 @@ const tierSets=[
 4|Someone develops contact with a child for exploitation. Which role is this?|That is a groomer.
 5|Someone records abusive material. Which role is this?|That is a producer.
 `,6]
+
+["Easy","Cyberwarfare and cyberterrorism","Chapter 10 · Cyberterrorism and Conflict",`Cybercrime|Cyberwarfare|Hacktivism|Cyberterrorism|Not enough information`,`
+2|A state military uses a network intrusion to steal another country’s plans. Which category fits?|Military espionage is a strategic cyberwarfare activity.
+3|A group hacks a website to promote a political cause. Which label fits most directly?|That is hacktivism.
+1|A criminal group deploys ransomware to demand payment. Which broad category fits?|This is cybercrime driven by financial gain.
+4|An ideological attack is intended to cause widespread fear among civilians. Which label may fit under the lecture test?|The case may meet the cyberterrorism test.
+5|A disruption occurred, but the motive and intended social effect are unknown.|More information is needed to classify it.
+`,7]
 ];
 
 // Hard mode uses multi-step cases and close conceptual distinctions.
